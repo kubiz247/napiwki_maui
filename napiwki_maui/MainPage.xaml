@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="#F5F5F5"
+             x:Class="napiwki_maui.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Label
+                Text="Kalkulator Napiwków"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="#2196F3"
+                Padding="20"
+                HorizontalOptions="Fill" />
+            <Label Text="Kwota rachunku: " />
+            <Entry
+                x:Name="BillEntry"
+                Placeholder="Wpisz kwotę"
+                Keyboard="Numeric" 
+                HorizontalOptions="Fill"/>
+            <Label
+                Text="Procent napiwku:" />
+            <Grid ColumnDefinitions="Auto, *" VerticalOptions="Center">
+                <Slider
+                    x:Name="TipSlider"
+                    Minimum="0"
+                    Maximum="30"
+                    Value="15"
+                    MinimumTrackColor="#2196F3"
+                    MaximumTrackColor="#BDBDBD"
+                    ValueChanged="TipSlider_ValueChanged"
+                    HorizontalOptions="FillAndExpand"
+                    Grid.Column="1" />
+                <Label
+                    x:Name="TipPercentageLabel"
+                    Text="15%"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Start"
+                    Grid.Column="0" 
+                    Margin="0, 0, 10, 0"/>
+            </Grid>
+            <Button
+                x:Name="CalculateButton"
+                Text="Oblicz Napiwek"
+                BackgroundColor="#4CAF50"
+                TextColor="White"
+                Clicked="OnCalculateTipButtonClicked"
+                HeightRequest="50" />
+            <Label
+                x:Name="TipResultLabel"
+                Text=""
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#1976D2" />
+            <Label
+                x:Name="TotalResultLabel"
+                Text=""
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#1976D2" />
+            <Button
+                x:Name="ClearButton"
+                Text="Wyczyść"
+                BackgroundColor="#FF9800"
+                TextColor="White"
+                HeightRequest="50"
+                Clicked="ClearButton_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
